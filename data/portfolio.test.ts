@@ -16,14 +16,15 @@ describe("portfolio content", () => {
   });
 
   it("keeps resume facts anchored to the provided resume", () => {
-    expect(education[0].school).toContain("University of Southern California");
-    expect(education[0].meta).toContain("Expected June 2027");
+    expect(education[0].school).toContain("University of California, Los Angeles");
+    expect(education[0].meta).toContain("Expected June 2028");
     expect(experience.map((item) => item.organization)).toContain("BDO USA");
     expect(experience.find((item) => item.organization === "Amazon")?.highlights.join(" ")).toContain("5%+");
   });
 
   it("keeps projects as supporting evidence across multiple disciplines", () => {
     expect(evidenceLinks.map((item) => item.discipline)).toEqual([
+      "Automation",
       "Financial modeling",
       "Audit judgment",
       "Cost accounting",

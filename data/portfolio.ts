@@ -14,22 +14,22 @@ import {
   Scale,
   Sparkles,
 } from "lucide-react";
-import { LinkedinIcon } from "@/components/icons";
+import { LinkedinIcon } from "../components/icons";
 
 export const profile = {
   name: "Junyuan (Wendy) Chen",
   shortName: "Wendy Chen",
   positioning: "Accounting, finance, and data analytics candidate",
   summary:
-    "I connect accounting evidence, business context, and data workflows to make decisions easier to review, explain, and improve.",
-  location: "San Diego, CA",
+    "I’m a Master of Quantitative Economics student at UCLA, graduating in June 2028. I use financial modeling and data analysis to evaluate credit risk, value companies and improve operations.",
+  location: "Los Angeles, CA",
   email: "jycwendy0311@gmail.com",
   linkedin: "https://www.linkedin.com/in/wendy-chen0311",
   resumePath: "/Junyuan_Chen_Resume.pdf",
 };
 
 export const roles = [
-  "Accounting & Audit",
+  "Credit Risk & Analytics",
   "Financial Modeling",
   "Data & Analytics",
   "Tax & Assurance",
@@ -83,15 +83,15 @@ export const thinkingModes = [
 
 export const experience = [
   {
-    role: "Incoming Core Tax Intern",
+    role: "Core Tax Intern",
     organization: "BDO USA",
     place: "San Jose, CA",
     date: "Jun 2026 - Sep 2026",
     logo: "/logos/bdo.png",
     highlights: [
-      "Analyze client financial data to support tax compliance and year-end filing projections.",
-      "Research tax rules and client developments to identify reporting impacts.",
-      "Prepare tax workpapers that connect source documentation to return inputs.",
+      "Analyzed client financial data to support tax compliance and year-end filing projections.",
+      "Researched the tax treatment of digital asset staking rewards and presented findings to the tax team.",
+      "Prepared tax workpapers that connect source documentation to return inputs.",
     ],
   },
   {
@@ -146,15 +146,23 @@ export const experience = [
 
 export const education = [
   {
+    school: "University of California, Los Angeles",
+    degree: "Master of Quantitative Economics",
+    meta: "Expected June 2028",
+    place: "Los Angeles, CA",
+    logo: "",
+    focus: "Econometrics, financial modeling and machine learning with Python, SQL and R.",
+  },
+  {
     school: "University of California, San Diego",
-    degree: "Economics and accounting/finance preparation",
+    degree: "Economics · Minors in Accounting and Finance",
     meta: "2024 - 2026",
     place: "San Diego, CA",
     logo: "/logos/ucsd.png",
   },
   {
     school: "University of California, Davis",
-    degree: "B.A. Economics; Minor in Accounting & Finance",
+    degree: "Undergraduate studies in Economics",
     meta: "2022 - 2024 · GPA 3.748",
     place: "Davis, CA",
     logo: "/logos/ucdavis.png",

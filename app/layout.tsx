@@ -24,9 +24,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Junyuan (Wendy) Chen | Accounting, Finance & Analytics",
+  title: "Junyuan (Wendy) Chen | Quantitative Economics & Finance",
   description:
-    "Professional portfolio for Junyuan (Wendy) Chen, an accounting, finance, tax, audit, operations, and analytics candidate.",
+    "UCLA Master of Quantitative Economics student exploring consumer credit risk, financial modeling and operations analytics.",
 };
 
 export default function RootLayout({

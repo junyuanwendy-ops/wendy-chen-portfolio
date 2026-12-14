@@ -1,13 +1,13 @@
-import { Briefcase, Download, FolderGit2, Heart, Home, Mail, User } from "lucide-react";
+import { Briefcase, Download, FolderGit2, GraduationCap, Home, Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/portfolio";
 
 const navLinks = [
   { label: "Home", href: "#home", icon: Home },
   { label: "About", href: "#about", icon: User },
+  { label: "Education", href: "#education", icon: GraduationCap },
   { label: "Experience", href: "#experience", icon: Briefcase },
   { label: "Projects", href: "#evidence", icon: FolderGit2 },
-  { label: "Hobbies", href: "#hobbies", icon: Heart },
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 

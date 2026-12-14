@@ -1,3 +1,4 @@
+import { CreditStudy } from "@/components/credit-study";
 import { ArrowDown, Mail } from "lucide-react";
 import { EvidenceTabs } from "@/components/evidence-tabs";
 import { SiteHeader } from "@/components/site-header";
@@ -22,11 +23,11 @@ export default function Home() {
       <main>
         <HeroSection />
         <AboutSection />
+        <EducationSection />
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
         <HobbiesSection />
-        <EducationSection />
         <ContactSection />
       </main>
       <SiteFooter />
@@ -58,8 +59,8 @@ function HeroSection() {
 
         <div className="flex flex-wrap gap-3">
           <Button asChild className="shadow-[0_0_24px_oklch(0.645_0.17_256_/_0.35)]">
-            <a href="#evidence">
-              View projects
+            <a href="#credit">
+              Explore credit model
               <ArrowDown data-icon="inline-end" aria-hidden="true" />
             </a>
           </Button>
@@ -172,20 +173,10 @@ function AboutSection() {
       <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1.35fr_0.65fr]">
         <div className="flex flex-col gap-5 font-mono text-base leading-8 text-muted-foreground">
           <p>
-            I&apos;m a <span className="font-medium text-primary">fourth-year student at UC San Diego</span>,
-            majoring in <span className="font-medium text-primary">Economics</span> with minors in{" "}
-            <span className="font-medium text-primary">Accounting and Finance</span>.
+            At UC San Diego, I studied economics with minors in accounting and finance. As a research assistant, I used Python and Stata to investigate how mutual funds select performance benchmarks.
           </p>
           <p>
-            I build models and analyses end to end &mdash; <span className="font-medium text-primary">DCF</span>,{" "}
-            <span className="font-medium text-primary">LBO</span>, comparable companies, and{" "}
-            <span className="font-medium text-primary">audit and tax workpapers</span> &mdash; and connect the
-            numbers back to a clear business story.
-          </p>
-          <p>
-            I work across <span className="font-medium text-primary">Excel, Python, R, Stata, Tableau, and SQL</span>{" "}
-            to clean, automate, and communicate data, and I&apos;m heading into a{" "}
-            <span className="font-medium text-primary">core tax internship at BDO USA</span>.
+            At BDO, I researched how staking rewards are taxed. At Amazon, I built Excel tools that helped managers plan staffing across shifts. At UCLA, I’m exploring how assumptions about costs and risk can change a financial recommendation.
           </p>
           <p>
             Off the clock, you&apos;ll catch me on the pickleball or tennis court, at the piano, or
@@ -278,9 +269,10 @@ function ProjectsSection() {
     <section id="evidence" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
       <SectionHeading pre="My" accent="Projects" />
       <p className="mx-auto mt-5 max-w-2xl text-center font-mono text-sm leading-7 text-muted-foreground">
-        Class and personal projects from my undergrad, grouped by the kind of work each one shows.
+        Explore the credit model below or browse my work in valuation, automation and accounting.
       </p>
       <div className="mt-12">
+        <CreditStudy />
         <EvidenceTabs />
       </div>
     </section>
@@ -367,13 +359,14 @@ function EducationSection() {
             key={item.school}
             className="grid grid-cols-[auto_1fr] items-center gap-5 rounded-xl border bg-card/50 p-6 backdrop-blur-sm transition-colors hover:border-primary/45"
           >
-            <BrandLogo src={item.logo} name={item.school} />
+            {item.logo ? <BrandLogo src={item.logo} name={item.school} /> : <span className="font-display font-bold italic text-primary">UCLA</span>}
             <div className="flex flex-col gap-1">
               <h3 className="font-display text-xl font-semibold leading-tight">{item.school}</h3>
               <p className="text-sm text-foreground">{item.degree}</p>
               <p className="font-mono text-xs text-muted-foreground">
                 {item.meta} · {item.place}
               </p>
+              {item.focus && <p className="mt-2 text-sm text-muted-foreground">{item.focus}</p>}
             </div>
           </article>
         ))}
