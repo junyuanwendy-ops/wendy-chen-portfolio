@@ -7,16 +7,23 @@ const gain = 746583;
 const setup = 150000;
 const loans = 8000;
 
-export function CreditStudy() {
+export function CreditStudy({full=false}:{full?:boolean}) {
   const [cost, setCost] = useState(90);
   const difference = gain - setup - loans * cost;
   return (
     <article id="credit" className="my-12 grid scroll-mt-24 gap-8 rounded-2xl border border-primary/40 bg-card/60 p-5 sm:p-9 lg:grid-cols-[1.2fr_1fr]">
       <div>
+        {full ? <>
+          <p className="font-mono text-xs uppercase tracking-widest text-teal-200">Scenario analysis</p>
+          <h3 className="mt-4 font-display text-3xl font-bold">How much room is there for acquisition costs?</h3>
+          <p className="my-5 leading-7 text-muted-foreground">The new mix earned an additional $746,583 in the simulation. After a one-time $150,000 setup cost, $596,583 remains to acquire 8,000 loans. Each additional dollar per funded loan reduces the advantage by $8,000.</p>
+          <p className="leading-7">At $50 per loan the new mix leads by $196,583. At $90 the advantage disappears. I would compare channel quotes with both the simulated threshold and the more conservative $28.13 base threshold.</p>
+        </> : <>
         <p className="font-mono text-xs uppercase tracking-widest text-primary">Featured research &nbsp; / &nbsp; U.S. consumer credit</p>
         <h3 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl">When does a safer loan portfolio pay off?</h3>
         <p className="my-5 leading-7 text-muted-foreground">I used SQL and Python to analyze 427,252 U.S. loans and compared credit risk in California, Florida, New York and Texas. I built four Tableau dashboards to explore regional differences, portfolio risk and expansion costs.</p>
         <p className="leading-7">In a $100M simulation, shifting capital from the highest risk tier into an equal mix of low and medium risk loans raised the simulated margin from 0.81% to 1.56%. Average loss in the worst 5% of outcomes fell from 3.18% to 1.58%.</p>
+        <a href="/projects/consumer-credit" className="mt-5 inline-block font-semibold text-teal-200 underline underline-offset-4">Explore the SQL charts and portfolio model →</a></>}
         <details className="mt-5 text-sm leading-6 text-muted-foreground">
           <summary className="cursor-pointer font-semibold text-primary">Method, sample and limitations</summary>
           <p className="mt-3">The national sample covers fully paid or charged off 36-month loans originated from January 2012 through June 2015. The four states account for 167,819 loans. Platform volume does not measure total market demand.</p>

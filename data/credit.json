@@ -1,0 +1,377 @@
+{
+  "sql": "SELECT addr_state AS state,\n       substr(issue_d, 1, 4) AS year,\n       1 + (CAST(substr(issue_d, 6, 2) AS INTEGER) - 1) / 3 AS quarter,\n       COUNT(*) AS loans,\n       SUM(loan_status = 'Charged Off') AS charged_off,\n       ROUND(100.0 * SUM(loan_status = 'Charged Off') / COUNT(*), 2) AS rate\nFROM origination JOIN performance USING (id)\nWHERE term = '36 months'\n  AND issue_d BETWEEN '2012-01' AND '2015-06'\n  AND loan_status IN ('Fully Paid', 'Charged Off')\n  AND addr_state IN ('CA', 'FL', 'NY', 'TX')\nGROUP BY state, year, quarter\nORDER BY state, year, quarter;",
+  "markets": [
+    {
+      "state": "CA",
+      "name": "California",
+      "actual": 14.01196,
+      "expected": 13.90509,
+      "gap": 0.10687,
+      "quarters": [
+        {
+          "label": "Q1 2012",
+          "loans": 1291,
+          "losses": 190,
+          "rate": 14.72
+        },
+        {
+          "label": "Q2 2012",
+          "loans": 1557,
+          "losses": 213,
+          "rate": 13.68
+        },
+        {
+          "label": "Q3 2012",
+          "loans": 2300,
+          "losses": 337,
+          "rate": 14.65
+        },
+        {
+          "label": "Q4 2012",
+          "loans": 2741,
+          "losses": 346,
+          "rate": 12.62
+        },
+        {
+          "label": "Q1 2013",
+          "loans": 3261,
+          "losses": 401,
+          "rate": 12.3
+        },
+        {
+          "label": "Q2 2013",
+          "loans": 3783,
+          "losses": 486,
+          "rate": 12.85
+        },
+        {
+          "label": "Q3 2013",
+          "loans": 4858,
+          "losses": 574,
+          "rate": 11.82
+        },
+        {
+          "label": "Q4 2013",
+          "loans": 5027,
+          "losses": 609,
+          "rate": 12.11
+        },
+        {
+          "label": "Q1 2014",
+          "loans": 5266,
+          "losses": 706,
+          "rate": 13.41
+        },
+        {
+          "label": "Q2 2014",
+          "loans": 5505,
+          "losses": 757,
+          "rate": 13.75
+        },
+        {
+          "label": "Q3 2014",
+          "loans": 6144,
+          "losses": 829,
+          "rate": 13.49
+        },
+        {
+          "label": "Q4 2014",
+          "loans": 7424,
+          "losses": 1148,
+          "rate": 15.46
+        },
+        {
+          "label": "Q1 2015",
+          "loans": 8688,
+          "losses": 1263,
+          "rate": 14.54
+        },
+        {
+          "label": "Q2 2015",
+          "loans": 9212,
+          "losses": 1537,
+          "rate": 16.68
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "name": "Florida",
+      "actual": 15.35884,
+      "expected": 14.45511,
+      "gap": 0.90373,
+      "quarters": [
+        {
+          "label": "Q1 2012",
+          "loans": 520,
+          "losses": 82,
+          "rate": 15.77
+        },
+        {
+          "label": "Q2 2012",
+          "loans": 653,
+          "losses": 97,
+          "rate": 14.85
+        },
+        {
+          "label": "Q3 2012",
+          "loans": 1050,
+          "losses": 184,
+          "rate": 17.52
+        },
+        {
+          "label": "Q4 2012",
+          "loans": 1097,
+          "losses": 175,
+          "rate": 15.95
+        },
+        {
+          "label": "Q1 2013",
+          "loans": 1210,
+          "losses": 184,
+          "rate": 15.21
+        },
+        {
+          "label": "Q2 2013",
+          "loans": 1596,
+          "losses": 258,
+          "rate": 16.17
+        },
+        {
+          "label": "Q3 2013",
+          "loans": 1881,
+          "losses": 255,
+          "rate": 13.56
+        },
+        {
+          "label": "Q4 2013",
+          "loans": 2172,
+          "losses": 289,
+          "rate": 13.31
+        },
+        {
+          "label": "Q1 2014",
+          "loans": 2182,
+          "losses": 291,
+          "rate": 13.34
+        },
+        {
+          "label": "Q2 2014",
+          "loans": 2593,
+          "losses": 394,
+          "rate": 15.19
+        },
+        {
+          "label": "Q3 2014",
+          "loans": 2858,
+          "losses": 429,
+          "rate": 15.01
+        },
+        {
+          "label": "Q4 2014",
+          "loans": 3530,
+          "losses": 560,
+          "rate": 15.86
+        },
+        {
+          "label": "Q1 2015",
+          "loans": 3864,
+          "losses": 600,
+          "rate": 15.53
+        },
+        {
+          "label": "Q2 2015",
+          "loans": 4640,
+          "losses": 786,
+          "rate": 16.94
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "actual": 15.30218,
+      "expected": 13.76845,
+      "gap": 1.53373,
+      "quarters": [
+        {
+          "label": "Q1 2012",
+          "loans": 667,
+          "losses": 94,
+          "rate": 14.09
+        },
+        {
+          "label": "Q2 2012",
+          "loans": 869,
+          "losses": 122,
+          "rate": 14.04
+        },
+        {
+          "label": "Q3 2012",
+          "loans": 1341,
+          "losses": 216,
+          "rate": 16.11
+        },
+        {
+          "label": "Q4 2012",
+          "loans": 1288,
+          "losses": 185,
+          "rate": 14.36
+        },
+        {
+          "label": "Q1 2013",
+          "loans": 1490,
+          "losses": 203,
+          "rate": 13.62
+        },
+        {
+          "label": "Q2 2013",
+          "loans": 1937,
+          "losses": 263,
+          "rate": 13.58
+        },
+        {
+          "label": "Q3 2013",
+          "loans": 2458,
+          "losses": 344,
+          "rate": 14.0
+        },
+        {
+          "label": "Q4 2013",
+          "loans": 2630,
+          "losses": 322,
+          "rate": 12.24
+        },
+        {
+          "label": "Q1 2014",
+          "loans": 2787,
+          "losses": 396,
+          "rate": 14.21
+        },
+        {
+          "label": "Q2 2014",
+          "loans": 3335,
+          "losses": 518,
+          "rate": 15.53
+        },
+        {
+          "label": "Q3 2014",
+          "loans": 3548,
+          "losses": 551,
+          "rate": 15.53
+        },
+        {
+          "label": "Q4 2014",
+          "loans": 4409,
+          "losses": 676,
+          "rate": 15.33
+        },
+        {
+          "label": "Q1 2015",
+          "loans": 4500,
+          "losses": 765,
+          "rate": 17.0
+        },
+        {
+          "label": "Q2 2015",
+          "loans": 5226,
+          "losses": 928,
+          "rate": 17.76
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "actual": 12.96216,
+      "expected": 13.39052,
+      "gap": -0.42836,
+      "quarters": [
+        {
+          "label": "Q1 2012",
+          "loans": 494,
+          "losses": 54,
+          "rate": 10.93
+        },
+        {
+          "label": "Q2 2012",
+          "loans": 582,
+          "losses": 70,
+          "rate": 12.03
+        },
+        {
+          "label": "Q3 2012",
+          "loans": 1176,
+          "losses": 128,
+          "rate": 10.88
+        },
+        {
+          "label": "Q4 2012",
+          "loans": 1279,
+          "losses": 148,
+          "rate": 11.57
+        },
+        {
+          "label": "Q1 2013",
+          "loans": 1407,
+          "losses": 130,
+          "rate": 9.24
+        },
+        {
+          "label": "Q2 2013",
+          "loans": 1745,
+          "losses": 199,
+          "rate": 11.4
+        },
+        {
+          "label": "Q3 2013",
+          "loans": 2005,
+          "losses": 238,
+          "rate": 11.87
+        },
+        {
+          "label": "Q4 2013",
+          "loans": 2465,
+          "losses": 260,
+          "rate": 10.55
+        },
+        {
+          "label": "Q1 2014",
+          "loans": 2849,
+          "losses": 345,
+          "rate": 12.11
+        },
+        {
+          "label": "Q2 2014",
+          "loans": 3033,
+          "losses": 371,
+          "rate": 12.23
+        },
+        {
+          "label": "Q3 2014",
+          "loans": 3517,
+          "losses": 482,
+          "rate": 13.7
+        },
+        {
+          "label": "Q4 2014",
+          "loans": 3989,
+          "losses": 572,
+          "rate": 14.34
+        },
+        {
+          "label": "Q1 2015",
+          "loans": 4708,
+          "losses": 684,
+          "rate": 14.53
+        },
+        {
+          "label": "Q2 2015",
+          "loans": 5182,
+          "losses": 782,
+          "rate": 15.09
+        }
+      ]
+    }
+  ]
+}

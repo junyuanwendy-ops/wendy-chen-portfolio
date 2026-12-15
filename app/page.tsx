@@ -1,5 +1,6 @@
+import { MarketFigure } from "@/components/credit-figures";
 import { CreditStudy } from "@/components/credit-study";
-import { ArrowDown, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { EvidenceTabs } from "@/components/evidence-tabs";
 import { SiteHeader } from "@/components/site-header";
 import { Typewriter } from "@/components/typewriter";
@@ -59,9 +60,9 @@ function HeroSection() {
 
         <div className="flex flex-wrap gap-3">
           <Button asChild className="shadow-[0_0_24px_oklch(0.645_0.17_256_/_0.35)]">
-            <a href="#credit">
-              Explore credit model
-              <ArrowDown data-icon="inline-end" aria-hidden="true" />
+            <a href="/projects/consumer-credit">
+              Explore credit research
+              <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
             </a>
           </Button>
           <Button asChild variant="outline">
@@ -73,96 +74,8 @@ function HeroSection() {
         </div>
       </div>
 
-      <HeroVisual />
+      <MarketFigure home />
     </section>
-  );
-}
-
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
-      <div className="absolute -inset-6 rounded-[2rem] bg-primary/20 blur-3xl" aria-hidden="true" />
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card/70 p-5 shadow-2xl backdrop-blur">
-        <div className="flex items-center gap-1.5 pb-4">
-          <span className="size-2.5 rounded-full bg-destructive/70" />
-          <span className="size-2.5 rounded-full bg-chart-3/70" />
-          <span className="size-2.5 rounded-full bg-primary/70" />
-          <span className="ml-3 font-mono text-xs text-muted-foreground">valuation_model.xlsx</span>
-        </div>
-
-        <svg viewBox="0 0 320 150" className="w-full" role="img" aria-label="Valuation chart">
-          <defs>
-            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="oklch(0.645 0.17 256)" />
-              <stop offset="100%" stopColor="oklch(0.645 0.17 256 / 0.25)" />
-            </linearGradient>
-          </defs>
-          <line x1="8" y1="130" x2="312" y2="130" stroke="currentColor" strokeOpacity="0.18" />
-          {[
-            { x: 30, h: 40 },
-            { x: 80, h: 64 },
-            { x: 130, h: 54 },
-            { x: 180, h: 86 },
-            { x: 230, h: 104 },
-            { x: 280, h: 122 },
-          ].map((b) => (
-            <rect
-              key={b.x}
-              x={b.x - 14}
-              y={130 - b.h}
-              width="28"
-              height={b.h}
-              rx="3"
-              fill="url(#barGrad)"
-            />
-          ))}
-          <polyline
-            points="30,86 80,70 130,78 180,52 230,36 280,18"
-            fill="none"
-            stroke="oklch(0.72 0.13 233)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {[
-            [30, 86],
-            [80, 70],
-            [130, 78],
-            [180, 52],
-            [230, 36],
-            [280, 18],
-          ].map(([cx, cy]) => (
-            <circle key={cx} cx={cx} cy={cy} r="3.2" fill="oklch(0.72 0.13 233)" />
-          ))}
-        </svg>
-
-        <div className="mt-4 grid grid-cols-3 gap-3 border-t border-border/70 pt-4">
-          {[
-            { k: "DCF EV", v: "$8.4B" },
-            { k: "IRR", v: "24%" },
-            { k: "MOIC", v: "2.8x" },
-          ].map((m) => (
-            <div key={m.k} className="flex flex-col gap-1">
-              <span className="font-mono text-[0.65rem] uppercase tracking-wide text-muted-foreground">
-                {m.k}
-              </span>
-              <span className="font-display text-xl font-semibold text-foreground">{m.v}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {["DCF", "LBO", "Comps", "WACC", "Python"].map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -173,10 +86,13 @@ function AboutSection() {
       <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1.35fr_0.65fr]">
         <div className="flex flex-col gap-5 font-mono text-base leading-8 text-muted-foreground">
           <p>
-            At UC San Diego, I studied economics with minors in accounting and finance. As a research assistant, I used Python and Stata to investigate how mutual funds select performance benchmarks.
+            I’m pursuing a Master of Quantitative Economics at UCLA and expect to graduate in June 2028. In my SQL and Data Management course, I’m learning how to organize and query financial data. I’m also developing my econometrics and financial modeling skills, building on my economics degree and accounting and finance minors at UC San Diego.
           </p>
           <p>
-            At BDO, I researched how staking rewards are taxed. At Amazon, I built Excel tools that helped managers plan staffing across shifts. At UCLA, I’m exploring how assumptions about costs and risk can change a financial recommendation.
+            I’m especially interested in how financial models hold up when business costs change. In my consumer credit project, I used Python and SQL to compare loan portfolios, then built Tableau dashboards to show when acquisition costs would erase the benefit of changing the portfolio mix.
+          </p>
+          <p>
+            At BDO, I researched how staking rewards are taxed and presented my findings to the San Jose tax team. At Amazon, I worked with 30 teammates to improve a warehouse process and built Excel tools to help managers plan staffing across shifts. Our team increased throughput by over 5%.
           </p>
           <p>
             Off the clock, you&apos;ll catch me on the pickleball or tennis court, at the piano, or
